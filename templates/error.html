@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Application Error{% endblock %}
+{% block content %}
+<div class="panel"><h1>Unable to load the application</h1><p>The application could not connect to the database.</p><pre>{{ error }}</pre><p>Check your database settings in the .env file and confirm that MySQL is running.</p></div>
+{% endblock %}

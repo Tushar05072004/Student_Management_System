@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ mode }} Student{% endblock %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">STUDENT RECORD</p><h1>{{ mode }} Student</h1><p class="muted">Enter the student's details below.</p></div></section>
+<div class="panel form-panel">
+  <form method="post">
+    <label>Full name<input name="name" required value="{{ student.name if student else '' }}" placeholder="e.g. Rahul Patil"></label>
+    <label>Email address<input type="email" name="email" required value="{{ student.email if student else '' }}" placeholder="rahul@example.com"></label>
+    <label>Course<input name="course" required value="{{ student.course if student else '' }}" placeholder="e.g. Data Analytics"></label>
+    <label>City<input name="city" required value="{{ student.city if student else '' }}" placeholder="e.g. Pune"></label>
+    <div class="form-actions"><a class="small-btn" href="{{ url_for('index') }}">Cancel</a><button class="btn" type="submit">{{ mode }} Student</button></div>
+  </form>
+</div>
+{% endblock %}

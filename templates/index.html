@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Students | Student Management{% endblock %}
+{% block content %}
+<section class="heading">
+  <div><p class="eyebrow">DASHBOARD</p><h1>Students</h1><p class="muted">Manage student records in one place.</p></div>
+  <a class="btn" href="{{ url_for('add_student') }}">+ Add Student</a>
+</section>
+<div class="panel">
+  {% if students %}
+  <div class="table-scroll"><table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>City</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td><td class="name">{{ s.name }}</td><td>{{ s.email }}</td><td>{{ s.course }}</td><td>{{ s.city }}</td>
+        <td class="actions">
+          <a class="small-btn" href="{{ url_for('edit_student', student_id=s.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student?');">
+            <button class="small-btn danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}
+    <div class="empty"><h2>No students yet</h2><p>Add your first student record to get started.</p><a class="btn" href="{{ url_for('add_student') }}">Add Student</a></div>
+  {% endif %}
+</div>
+{% endblock %}
