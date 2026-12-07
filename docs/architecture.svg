@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="760" viewBox="0 0 1370 760" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="ah" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#232F3E"/></marker></defs>
+<rect width="1370" height="760" fill="#ffffff"/>
+<text x="660" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#232F3E">AWS Backup, Disaster Recovery and Business Continuity - Student Management System</text>
+<text x="660" y="52" text-anchor="middle" font-size="12" fill="#555">Flask + MySQL app on EC2, protected with snapshots, AMI, AWS Backup and a cross-Region copy</text>
+<rect x="20" y="250" width="110" height="46" rx="6" fill="#545B64"/>
+<text x="75.0" y="271.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">User</text>
+<text x="75.0" y="287.0" text-anchor="middle" font-size="10.5" fill="#fff">Browser</text>
+<rect x="20" y="350" width="110" height="46" rx="6" fill="#8C4FFF"/>
+<text x="75.0" y="371.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Internet</text>
+<text x="75.0" y="387.0" text-anchor="middle" font-size="10.5" fill="#fff">Gateway</text>
+<path d="M75,296 L75,350" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="160" y="75" width="905" height="655" rx="8" fill="#ffffff" stroke="#147EB4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="170" y="93" font-size="12" font-weight="bold" fill="#147EB4">AWS Region: Mumbai (ap-south-1)</text>
+<rect x="180" y="105" width="600" height="455" rx="8" fill="#fbfffa" stroke="#248814" stroke-width="1.6"/>
+<text x="190" y="123" font-size="12" font-weight="bold" fill="#248814">VPC: sms-vpc (10.0.0.0/16)</text>
+<text x="340" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">Availability Zone A</text>
+<text x="640" y="140" text-anchor="middle" font-size="12" font-weight="bold" fill="#232F3E">Availability Zone B</text>
+<rect x="205" y="150" width="270" height="205" rx="8" fill="#e9f5e6" stroke="#248814" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="215" y="168" font-size="12" font-weight="bold" fill="#248814">Public subnet A</text>
+<rect x="505" y="150" width="270" height="205" rx="8" fill="#e9f5e6" stroke="#248814" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="515" y="168" font-size="12" font-weight="bold" fill="#248814">Public subnet B</text>
+<rect x="205" y="375" width="270" height="160" rx="8" fill="#e6f1f8" stroke="#147EB4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="215" y="393" font-size="12" font-weight="bold" fill="#147EB4">Private subnet A</text>
+<rect x="505" y="375" width="270" height="160" rx="8" fill="#e6f1f8" stroke="#147EB4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="515" y="393" font-size="12" font-weight="bold" fill="#147EB4">Private subnet B</text>
+<rect x="290" y="175" width="175" height="62" rx="6" fill="#ED7100"/>
+<text x="377.5" y="204.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">EC2: sms-app-server-1</text>
+<text x="377.5" y="220.0" text-anchor="middle" font-size="10.5" fill="#fff">Flask + Gunicorn :5000</text>
+<rect x="290" y="250" width="175" height="46" rx="6" fill="#3F8624"/>
+<text x="377.5" y="271.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">EBS volume /data</text>
+<text x="377.5" y="287.0" text-anchor="middle" font-size="10.5" fill="#fff">5 GiB, encrypted</text>
+<rect x="515" y="175" width="250" height="62" rx="6" fill="#ED7100"/>
+<text x="640.0" y="204.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">EC2: sms-app-server-2</text>
+<text x="640.0" y="220.0" text-anchor="middle" font-size="10.5" fill="#fff">shares EFS with server 1</text>
+<text x="640" y="270" text-anchor="middle" font-size="10.5" fill="#555">(restored instance launches from the AMI here)</text>
+<text x="640" y="285" text-anchor="middle" font-size="10.5" fill="#555">security group: sms-app-sg</text>
+<rect x="290" y="405" width="175" height="52" rx="6" fill="#3B48CC"/>
+<text x="377.5" y="429.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">RDS MySQL: sms-db</text>
+<text x="377.5" y="445.0" text-anchor="middle" font-size="10.5" fill="#fff">private, 7-day backups</text>
+<rect x="515" y="405" width="250" height="52" rx="6" fill="#ffffff"/>
+<text x="640.0" y="429.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#3B48CC">DB subnet group</text>
+<text x="640.0" y="445.0" text-anchor="middle" font-size="10.5" fill="#3B48CC">sms-db-subnet-group (2 AZs)</text>
+<rect x="515" y="405" width="250" height="52" rx="6" fill="none" stroke="#3B48CC" stroke-dasharray="5 4"/>
+<rect x="215" y="478" width="550" height="44" rx="6" fill="#3F8624"/>
+<text x="490.0" y="498.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">EFS: sms-efs (mount targets in both AZs)</text>
+<text x="490.0" y="514.0" text-anchor="middle" font-size="10.5" fill="#fff">NFS 2049, security group sms-efs-sg</text>
+<path d="M130,373 L160,373 L160,206 L290,206" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="22" y="418" font-size="10.5" fill="#232F3E">HTTP :5000</text>
+<path d="M377,296 L377,405" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="384" y="330" font-size="10.5" fill="#232F3E">3306</text>
+<path d="M290,226 L230,226 L230,478" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="234" y="330" font-size="10.5" fill="#232F3E">2049</text>
+<path d="M750,237 L750,478" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="835" y="130" width="205" height="64" rx="6" fill="#3F8624"/>
+<text x="937.5" y="160.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">S3: sms-files bucket</text>
+<text x="937.5" y="176.0" text-anchor="middle" font-size="10.5" fill="#fff">versioning + lifecycle rule</text>
+<rect x="835" y="225" width="205" height="70" rx="6" fill="#01A88D"/>
+<text x="937.5" y="258.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">AWS Backup</text>
+<text x="937.5" y="274.0" text-anchor="middle" font-size="10.5" fill="#fff">sms-backup-vault, daily plan, 7 days</text>
+<rect x="835" y="326" width="205" height="70" rx="6" fill="#3F8624"/>
+<text x="937.5" y="359.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Lifecycle Manager + AMI</text>
+<text x="937.5" y="375.0" text-anchor="middle" font-size="10.5" fill="#fff">EBS snapshots (keep 2), app AMI</text>
+<rect x="835" y="427" width="205" height="52" rx="6" fill="#3B48CC"/>
+<text x="937.5" y="451.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">RDS snapshots</text>
+<text x="937.5" y="467.0" text-anchor="middle" font-size="10.5" fill="#fff">automated + manual</text>
+<path d="M440,175 L440,122 L810,122 L810,150 L835,150" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="560" y="116" font-size="10.5" fill="#232F3E">S3 gateway endpoint</text>
+<path d="M835,260 L784,260" fill="none" stroke="#01A88D" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="838" y="309" font-size="10.5" fill="#01A88D">backs up EC2, EBS, EFS, RDS</text>
+<rect x="180" y="585" width="860" height="105" rx="8" fill="#fff5fa" stroke="#E7157B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="190" y="603" font-size="12" font-weight="bold" fill="#E7157B">Monitoring, alerts and audit</text>
+<rect x="200" y="615" width="180" height="58" rx="6" fill="#E7157B"/>
+<text x="290.0" y="642.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">CloudWatch</text>
+<text x="290.0" y="658.0" text-anchor="middle" font-size="10.5" fill="#fff">alarms: status check, CPU</text>
+<rect x="400" y="615" width="180" height="58" rx="6" fill="#E7157B"/>
+<text x="490.0" y="642.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">EventBridge</text>
+<text x="490.0" y="658.0" text-anchor="middle" font-size="10.5" fill="#fff">backup job state alerts</text>
+<rect x="600" y="615" width="180" height="58" rx="6" fill="#E7157B"/>
+<text x="690.0" y="642.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">SNS: sms-backup-alerts</text>
+<text x="690.0" y="658.0" text-anchor="middle" font-size="10.5" fill="#fff">email notification</text>
+<rect x="800" y="615" width="220" height="58" rx="6" fill="#E7157B"/>
+<text x="910.0" y="642.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">CloudTrail</text>
+<text x="910.0" y="658.0" text-anchor="middle" font-size="10.5" fill="#fff">audit of snapshot and backup calls</text>
+<path d="M380,644 L400,644" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M580,644 L600,644" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1090" y="75" width="255" height="235" rx="8" fill="#ffffff" stroke="#147EB4" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1100" y="93" font-size="12" font-weight="bold" fill="#147EB4">Singapore (ap-southeast-1)</text>
+<rect x="1105" y="120" width="225" height="80" rx="6" fill="#01A88D"/>
+<text x="1217.5" y="158.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">Default backup vault</text>
+<text x="1217.5" y="174.0" text-anchor="middle" font-size="10.5" fill="#fff">copied recovery points</text>
+<rect x="1105" y="215" width="225" height="70" rx="6" fill="#ffffff"/>
+<text x="1217.5" y="248.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#232F3E">Restore option</text>
+<text x="1217.5" y="264.0" text-anchor="middle" font-size="10.5" fill="#232F3E">if Mumbai Region fails</text>
+<rect x="1105" y="215" width="225" height="70" rx="6" fill="none" stroke="#232F3E" stroke-dasharray="5 4"/>
+<path d="M1040,260 L1065,260 L1065,160 L1105,160" fill="none" stroke="#01A88D" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="1092" y="332" font-size="10.5" fill="#01A88D">cross-Region copy of recovery points</text>
+<path d="M1045,325 L1075,325 L1075,290" fill="none" stroke="none"/>
+</svg>
