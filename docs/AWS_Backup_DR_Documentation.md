@@ -1,4 +1,4 @@
-# Project 4: AWS Backup, Disaster Recovery and Business Continuity
+# Project: AWS Backup, Disaster Recovery and Business Continuity
 
 Student Management System (Flask + MySQL) deployed on AWS and protected with snapshots, AMIs, AWS Backup, a cross-Region copy and monitoring.
 
